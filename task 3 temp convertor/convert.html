@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Temperature Converter</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background: white;
+      padding: 25px;
+      width: 300px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+    }
+
+    input, select, button {
+      width: 100%;
+      padding: 8px;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+
+    button {
+      background-color: #0a97b3;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #cc4fb7;
+    }
+
+    .result {
+      margin-top: 15px;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .error {
+      color: red;
+      text-align: center;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Temperature Converter</h2>
+
+    
+    <input type="text" id="tempInput" placeholder="Enter temperature" />
+
+    <!-- From Unit -->
+    <select id="fromUnit">
+      <option value="C">Celsius (°C)</option>
+      <option value="F">Fahrenheit (°F)</option>
+      <option value="K">Kelvin (K)</option>
+    </select>
+
+    
+    <select id="toUnit">
+      <option value="F">Fahrenheit (°F)</option>
+      <option value="C">Celsius (°C)</option>
+      <option value="K">Kelvin (K)</option>
+    </select>
+
+    
+    <button onclick="convertTemp()">Convert</button>
+
+    
+    <div class="result" id="result"></div>
+    <div class="error" id="error"></div>
+  </div>
+
+  <script>
+    function convertTemp() {
+      const input = document.getElementById("tempInput").value;
+      const from = document.getElementById("fromUnit").value;
+      const to = document.getElementById("toUnit").value;
+      const resultDiv = document.getElementById("result");
+      const errorDiv = document.getElementById("error");
+
+      resultDiv.textContent = "";
+      errorDiv.textContent = "";
+
+      
+      if (input === "" || isNaN(input)) {
+        errorDiv.textContent = "Please enter a valid number!";
+        return;
+      }
+
+      let temp = parseFloat(input);
+      let converted;
+
+      
+      if (from === "F") {
+        temp = (temp - 32) * 5 / 9;
+      } else if (from === "K") {
+        temp = temp - 273.15;
+      }
+
+      // Convert Celsius to target unit
+      if (to === "F") {
+        converted = (temp * 9 / 5) + 32;
+      } else if (to === "K") {
+        converted = temp + 273.15;
+      } else {
+        converted = temp;
+      }
+
+      resultDiv.textContent = `Result: ${converted.toFixed(2)} °${to}`;
+    }
+  </script>
+
+</body>
+</html>

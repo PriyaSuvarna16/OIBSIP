@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>To-Do App</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f4f4;
+        display: flex;
+        justify-content: center;
+        padding: 40px;
+    }
+
+    .container {
+        width: 500px;
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+        text-align: center;
+    }
+
+    input {
+        width: 75%;
+        padding: 8px;
+        font-size: 16px;
+    }
+
+    button {
+        padding: 8px 12px;
+        cursor: pointer;
+        margin-left: 5px;
+    }
+
+    ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    li {
+        background: #f9f9f9;
+        padding: 10px;
+        margin-top: 8px;
+        border-radius: 5px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .task-buttons {
+        margin-top: 5px;
+    }
+
+    .completed {
+        text-decoration: line-through;
+        color: gray;
+    }
+
+    small {
+        font-size: 12px;
+        color: #555;
+    }
+
+    .section-title {
+        margin-top: 20px;
+        font-weight: bold;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>To-Do App</h1>
+
+    <input type="text" id="taskInput" placeholder="Enter new task">
+    <button onclick="addTask()">Add</button>
+
+    <div class="section-title">Pending Tasks</div>
+    <ul id="pendingList"></ul>
+
+    <div class="section-title">Completed Tasks</div>
+    <ul id="completedList"></ul>
+</div>
+
+<script>
+function getCurrentDateTime() {
+    return new Date().toLocaleString();
+}
+
+function addTask() {
+    const input = document.getElementById("taskInput");
+    const taskText = input.value.trim();
+
+    if (taskText === "") {
+        alert("Please enter a task.");
+        return;
+    }
+
+    const li = document.createElement("li");
+    li.innerHTML = `
+        <span>${taskText}</span>
+        <small>Added: ${getCurrentDateTime()}</small>
+        <div class="task-buttons">
+            <button onclick="completeTask(this)">Complete</button>
+            <button onclick="editTask(this)">Edit</button>
+            <button onclick="deleteTask(this)">Delete</button>
+        </div>
+    `;
+
+    document.getElementById("pendingList").appendChild(li);
+    input.value = "";
+}
+
+function completeTask(button) {
+    const li = button.parentElement.parentElement;
+    li.classList.add("completed");
+
+    const completedTime = document.createElement("small");
+    completedTime.textContent = "Completed: " + getCurrentDateTime();
+    li.appendChild(completedTime);
+
+    button.remove(); // remove complete button
+
+    document.getElementById("completedList").appendChild(li);
+}
+
+function deleteTask(button) {
+    const li = button.parentElement.parentElement;
+    li.remove();
+}
+
+function editTask(button) {
+    const li = button.parentElement.parentElement;
+    const span = li.querySelector("span");
+
+    const newTask = prompt("Edit your task:", span.textContent);
+
+    if (newTask !== null && newTask.trim() !== "") {
+        span.textContent = newTask.trim();
+    }
+}
+</script>
+
+</body>
+</html>
